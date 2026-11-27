@@ -1,0 +1,681 @@
+/* ========================================
+   1. Theme variables and base styles
+   ======================================== */
+:root {
+  color-scheme: light;
+  --ink: #243439;
+  --muted: #647276;
+  --accent: #28645f;
+  --border: #dce3e2;
+  --pale: #f3f7f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* ========================================
+   2. Shared controls and focus states
+   ======================================== */
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 19px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+button:hover,
+.button:hover {
+  background: #204f4b;
+}
+
+.secondary {
+  background: white;
+  color: var(--ink);
+  border-color: #b9c8c5;
+}
+
+.secondary:hover {
+  background: var(--pale);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid #719e98;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   3. Typography and shared layout helpers
+   ======================================== */
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 16px;
+}
+
+h1 {
+  font-size: clamp(28px,3vw,38px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.9px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.3px;
+}
+
+.muted,
+.intro {
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ========================================
+   4. Branding and public pages
+   ======================================== */
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -.6px;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.public-header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 27px 40px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.public-header > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.landing {
+  max-width: 1200px;
+  margin: auto;
+  padding: 105px 40px 80px;
+}
+
+.landing h1 {
+  font-size: clamp(42px,6vw,68px);
+  letter-spacing: -2px;
+  max-width: 740px;
+}
+
+.landing .intro {
+  font-size: 19px;
+  max-width: 510px;
+  margin: 25px 0 32px;
+}
+
+.landing-note {
+  border-top: 1px solid var(--border);
+  margin-top: 84px;
+  padding-top: 24px;
+  max-width: 730px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.public-footer {
+  max-width: 1120px;
+  margin: auto;
+  border-top: 1px solid var(--border);
+  padding: 23px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ========================================
+   5. Authentication, forms and feedback
+   ======================================== */
+.auth {
+  max-width: 470px;
+  margin: 54px auto 72px;
+  padding: 0 24px;
+}
+
+.back-home {
+  margin-bottom: 28px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0 7px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #bfcac8;
+  border-radius: 4px;
+  background: white;
+  color: var(--ink);
+  min-height: 46px;
+}
+
+.form-actions {
+  margin-top: 25px;
+}
+
+.auth .form-actions button {
+  width: 100%;
+}
+
+.form-foot {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message {
+  padding: 12px 15px;
+  margin: 18px 0;
+  background: #edf5f1;
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+}
+
+.message.error {
+  background: #fcf2f1;
+  border-color: #9e3932;
+  color: #8d302b;
+}
+
+/* ========================================
+   6. Patient portal navigation and layout
+   ======================================== */
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 238px minmax(0,1fr);
+}
+
+/* Keep desktop navigation in place while the page content scrolls. */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 238px;
+  overflow-y: auto;
+  padding: 35px 22px;
+  border-right: 1px solid var(--border);
+  background: #f8faf9;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell > div {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.sidebar .brand {
+  margin: 0 12px 46px;
+}
+
+.nav-label {
+  margin: 0 12px 13px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 5px;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #58666a;
+  padding: 11px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.sidebar nav a:hover {
+  background: #edf2f0;
+}
+
+.sidebar nav a[aria-current] {
+  color: var(--accent);
+  background: #e7efec;
+  font-weight: 600;
+}
+
+.sidebar-note {
+  margin: auto 12px 0;
+  padding-top: 45px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.topbar {
+  min-height: 88px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 44px;
+}
+
+.topbar > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.patient {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  font-size: 14px;
+}
+
+.patient span {
+  overflow-wrap: anywhere;
+}
+
+.patient button {
+  font-size: 12px;
+  padding: 7px 14px;
+  white-space: nowrap;
+}
+
+.content {
+  max-width: 1240px;
+  padding: 46px 44px 70px;
+  margin: auto;
+}
+
+.page-heading {
+  margin-bottom: 32px;
+}
+
+.page-heading h1 {
+  margin-bottom: 9px;
+}
+
+/* ========================================
+   7. Panels and dashboard
+   ======================================== */
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+}
+
+.panel-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+}
+
+.dashboard-grid .panel {
+  min-height: 265px;
+}
+
+.dashboard-grid .button {
+  margin-top: 13px;
+}
+
+.support-line {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ========================================
+   8. Doctor cards and schedules
+   ======================================== */
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+.doctor-card {
+  padding: 25px;
+}
+
+.doctor-card h2 {
+  margin-bottom: 3px;
+}
+
+.specialty {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.schedule {
+  border-top: 1px solid var(--border);
+  margin: 22px 0;
+  padding-top: 17px;
+  color: #556367;
+  font-size: 13px;
+}
+
+.schedule strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.doctor-card button {
+  font-size: 13px;
+}
+
+/* ========================================
+   9. Appointment table and status labels
+   ======================================== */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+th {
+  background: #f7f9f8;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+th,
+td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #fafcfb;
+}
+
+td button {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.status {
+  display: inline-block;
+  background: #eaf3ef;
+  color: var(--accent);
+  padding: 3px 9px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.status.completed,
+.status.cancelled {
+  background: #f0f2f2;
+  color: #667174;
+}
+
+.empty {
+  padding: 45px 25px;
+  text-align: center;
+}
+
+/* ========================================
+   10. Settings and account actions
+   ======================================== */
+.settings {
+  max-width: 680px;
+}
+
+.settings .panel {
+  margin-bottom: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+.danger {
+  background: white;
+  color: #9b3d36;
+  border-color: #cda49f;
+}
+
+.danger:hover {
+  background: #fcf2f1;
+}
+
+/* ========================================
+   11. Booking dialog
+   ======================================== */
+dialog {
+  width: min(480px,calc(100% - 32px));
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 30px;
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(24 41 39 / 40%);
+}
+
+/* ========================================
+   12. Accessibility
+   ======================================== */
+.skip-link {
+  position: absolute;
+  left: 10px;
+  top: -100px;
+  background: white;
+  padding: 10px;
+  z-index: 5;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* ========================================
+   13. Responsive layout: tablets and smaller screens
+   ======================================== */
+/* On mobile, the sidebar becomes a wrapping top navigation. */
+@media (max-width: 800px) {
+  .shell {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    width: auto;
+    overflow-y: visible;
+    padding: 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar .brand {
+    margin: 0 0 20px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .sidebar nav a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .sidebar-note,
+  .nav-label {
+    display: none;
+  }
+
+  .topbar {
+    min-height: 70px;
+    padding: 15px 22px;
+  }
+
+  .content {
+    padding: 30px 22px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .public-footer {
+    margin: 0 24px;
+  }
+
+}
+
+/* ========================================
+   14. Responsive layout: phones
+   ======================================== */
+@media (max-width: 540px) {
+  .doctor-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .public-header {
+    padding: 22px 24px;
+  }
+
+  .public-header > span,
+  .topbar > span {
+    display: none;
+  }
+
+  .patient {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .landing {
+    padding: 70px 24px 45px;
+  }
+
+  .landing-note {
+    margin-top: 65px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .auth {
+    margin-top: 36px;
+  }
+
+}
